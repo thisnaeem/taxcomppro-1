@@ -211,3 +211,80 @@
   background: rgba(255, 190, 36, 0.2);
   border-color: #ffbe24;
 }
+
+/* Compact side-by-side marketplace hero with intro video */
+.mk-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(290px, 32vw, 420px);
+  align-items: center;
+  gap: clamp(20px, 3vw, 36px);
+  background: var(--mk-panel);
+  border: 1px solid var(--mk-line);
+  border-radius: 18px;
+  padding: clamp(20px, 2.2vw, 28px) clamp(20px, 2.6vw, 32px);
+  margin-bottom: 18px;
+}
+.mk-hero-copy {
+  min-width: 0;
+}
+.mk-hero-copy h1 {
+  font-size: clamp(27px, 2.8vw, 38px);
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.035em;
+  margin-top: 8px;
+}
+.mk-hero-copy p {
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--mk-muted);
+  margin-top: 10px;
+  max-width: 520px;
+}
+.mk-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-top: 18px;
+}
+.mk-hero-video {
+  min-width: 0;
+  width: 100%;
+}
+.mk-hero-video [role="region"] {
+  border-radius: 14px;
+  border-color: var(--mk-line);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.22);
+}
+.mk-hero-video [aria-label^="Turn sound"] {
+  top: 10px;
+  right: 10px;
+  padding: 6px 11px;
+  font-size: 11px;
+}
+.mk-hero-video [aria-label^="Play Marketplace"] {
+  width: 52px;
+  height: 52px;
+}
+@media (max-width: 1120px) {
+  .mk-hero {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 18px;
+  }
+  .mk-hero-video {
+    max-width: 480px;
+  }
+}
+@media (max-width: 800px) {
+  .mk-hero {
+    padding: 18px;
+    border-radius: 14px;
+  }
+  .mk-hero-copy p {
+    font-size: 14px;
+  }
+  .mk-hero-video {
+    max-width: none;
+  }
+}

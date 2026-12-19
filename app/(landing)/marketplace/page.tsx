@@ -1127,31 +1127,35 @@ function MarketplaceContent() {
         {/* ========================================================= */}
         {currentView === "discover" && (
           <div>
-            <header className="mk-heading">
-              <div>
+            <header className="mk-hero">
+              <div className="mk-hero-copy">
                 <span className="mk-eyebrow">THE PROFESSIONAL MARKETPLACE</span>
                 <h1>Your next opportunity.</h1>
                 <p>Explore services, products, courses, and networks from tax professionals.</p>
+                <div className="mk-hero-actions">
+                  <a
+                    href={ACADEMY_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 rounded-[10px] border border-[var(--mk-line)] bg-[var(--mk-inner)] px-4 py-2.5 text-sm font-bold hover:border-[#ffbe24] transition-colors"
+                  >
+                    <School01Icon size={17} />
+                    <span>My Academy</span>
+                  </a>
+                  <MarketplaceCartButton />
+                  <Link href={createHref} className="mk-primary">
+                    <Add01Icon size={18} />
+                    {createLabel}
+                  </Link>
+                </div>
               </div>
-              <div className="flex flex-wrap items-center gap-3">
-                <a
-                  href={ACADEMY_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 rounded-[10px] border border-[var(--mk-line)] bg-[var(--mk-panel)] px-4 py-2.5 text-sm font-bold hover:border-[#ffbe24] transition-colors"
-                >
-                  <School01Icon size={17} />
-                  <span>My Academy</span>
-                </a>
-                <MarketplaceCartButton />
-                <Link href={createHref} className="mk-primary">
-                  <Add01Icon size={18} />
-                  {createLabel}
-                </Link>
+              <div className="mk-hero-video">
+                <AcademyVideoPlayer
+                  src="https://assets.cdn.filesafe.space/Qp3wj1F0Tcd4205IDKf3/media/6acf19449aca90709154e0a0.mp4"
+                  title="Marketplace"
+                />
               </div>
             </header>
-
-            <div style={{ maxWidth: 880, margin: "0 auto 32px" }}><AcademyVideoPlayer src="https://assets.cdn.filesafe.space/Qp3wj1F0Tcd4205IDKf3/media/6acf19449aca90709154e0a0.mp4" title="Marketplace" /></div>
 
             <section className="mk-results" aria-label="Browse listings">
               <div className="mk-toolbar">
